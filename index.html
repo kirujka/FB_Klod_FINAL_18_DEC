@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forumsbeitrag">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Forumsbeitrag v4.2</title>
+<!-- Forumsbeitrag v4.2 · данные — fb_data.js (fb_v41_patch.js → fb_v42_patch.js) · кэш sw.js: forumsbeitrag-v4-2 · ключ localStorage не используется -->
+<style>
+:root{--bg:#faf9f7;--fg:#1a1915;--muted:#5c5850;--faint:#8b867c;--card:#fff;--line:#e6e2da;
+  --acc:#4338ca;--acc-bg:#eef0ff;--slot:#b45309;--slot-bg:#fdf3e3;--neu:#c2410c;--neu-bg:#fff1e8;--wahl:#7e22ce;--wahl-bg:#f5ecff;--red:#b91c1c;--red-bg:#fdecec;--ok:#15803d;--ok-bg:#dcfce7;--korr:#0369a1;--korr-bg:#e0f2fe}
+@media(prefers-color-scheme:dark){:root{--bg:#16150f;--fg:#f2efe8;--muted:#a8a296;--faint:#7a7568;--card:#211f18;--line:#332f26;
+  --acc:#a5b4fc;--acc-bg:#23264a;--slot:#fcd34d;--slot-bg:#332708;--neu:#fb923c;--neu-bg:#3a2214;--wahl:#d8b4fe;--wahl-bg:#2e1a44;--red:#f87171;--red-bg:#3a1616;--ok:#4ade80;--ok-bg:#12301c;--korr:#7dd3fc;--korr-bg:#0c2a3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 80px}
+h1{font-size:23px;margin:0 0 2px}.ver{font-size:12px;font-weight:700;background:var(--slot-bg);color:var(--slot);padding:2px 8px;border-radius:5px;vertical-align:3px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 13px;border-radius:9px;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc)}
+.hidden{display:none!important}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.q{width:100%;max-width:420px;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:transparent;color:inherit}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:16px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc)}
+.lbl{font-size:12.5px;color:var(--faint)}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+table.lt{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px}
+.lt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt td.de{width:50%}.lt td.ru{width:31%;color:var(--muted);font-size:14px}.lt td.w{width:19%;font-size:12.5px;color:var(--faint)}
+.lt tr.bh td{background:var(--acc-bg);color:var(--acc);font-weight:700;font-size:14px;border-bottom:none;padding:8px 10px}
+.lt tr.fr td.de{font-weight:600}
+.lt tr.gt td{font-size:12.5px;font-weight:700;color:var(--slot);padding-top:10px;border-bottom:none}
+.lt tr.it td.de{padding-left:20px}
+.lt tr.kp td{padding:8px 0}.kopf{font-size:13.5px;background:var(--acc-bg);border-left:4px solid var(--acc);border-radius:8px;padding:8px 11px;line-height:1.45}
+.lt tr.fa td{padding:6px 0 4px}.falle{font-size:13px;color:var(--red);background:var(--red-bg);border-radius:8px;padding:6px 10px}
+.hole{background:var(--slot-bg);color:var(--slot);padding:0 4px;border-radius:4px;font-weight:600}
+.var{background:var(--slot-bg);color:var(--slot);font-weight:700;border-radius:3px;padding:0 2px}
+.jk{font-size:10px;font-weight:800;letter-spacing:.05em;background:var(--acc);color:#fff;padding:1px 6px;border-radius:4px;margin-right:5px;vertical-align:2px}
+.b{font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:4px;white-space:nowrap;margin-left:4px}
+.b.neu{background:var(--neu-bg);color:var(--neu)}.b.wahl{background:var(--wahl-bg);color:var(--wahl)}.b.orig{background:var(--line);color:var(--muted)}.b.ok{background:var(--ok-bg);color:var(--red);border:1px solid var(--ok)}
+.b.korr{background:var(--korr-bg);color:var(--korr);border:1px solid var(--korr)}
+.lt tr.ok td{background:var(--ok-bg)}
+.rot{background:var(--red-bg);color:var(--red);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;margin-bottom:8px}
+table.sk{width:100%;border-collapse:collapse;font-size:13.5px}.sk td,.sk th{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.sk th{font-size:12px;color:var(--faint)}
+.mnote{display:none;font-size:12px;color:var(--faint);margin-top:2px}
+.lt td.cov{cursor:pointer;color:transparent!important;background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);border-radius:6px}
+.lt td.cov *{visibility:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+h2{font-size:17px;margin:20px 0 8px}
+.step{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.step:last-child{border-bottom:none}
+.step .n{flex:0 0 26px;color:var(--faint);font-weight:700;font-size:12px;padding-top:3px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);font:15px inherit;max-width:100%}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pk div{padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.syn{padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}.syn .aus{color:var(--faint);text-decoration:line-through}
+.muted{color:var(--muted);font-size:14px}
+@media(max-width:620px){.wrap{padding:14px 12px 70px}.lt{font-size:14.5px}.lt td.w{display:none}.mnote{display:block}.lt td.de{width:56%}.lt td.ru{width:44%;font-size:13px}.pk{grid-template-columns:1fr}.lt tr.it td.de{padding-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Forumsbeitrag <span class="ver" id="ver"></span></h1>
+<p class="sub">Deutsch-Test für den Beruf B2 · всегда «я против» · 10 блоков, номер = место в тексте (блока 7 нет) · версия v4.2 · блоки 8–9 «плюсов нет»</p>
+
+<div class="tabs">
+  <button class="tab on" data-t="lern">Учить</button>
+  <button class="tab" data-t="muster">Образцы (31 тема)</button>
+  <button class="tab" data-t="ueber">über …</button>
+  <button class="tab" data-t="sach">in Sachen …</button>
+  <button class="tab" data-t="wir">Wir … (блок 6)</button>
+  <button class="tab" data-t="start">Как устроено</button>
+  <button class="tab" data-t="pakete">Слова по группам</button>
+</div>
+
+<section id="lern">
+  <div class="ctrl"><span class="lbl">Что:</span>
+    <button class="chip on" data-v="alle">все блоки</button>
+    <button class="chip" data-v="joker">текст-джокер</button>
+    <button class="chip" data-v="kurz">только каркасы и ★</button></div>
+  <div class="ctrl"><span class="lbl">Закрыть:</span>
+    <button class="chip on" data-h="none">ничего</button>
+    <button class="chip" data-h="ru">русский</button>
+    <button class="chip" data-h="de">немецкий</button>
+    <span class="lbl">· нажми на закрытую клетку — откроется</span></div>
+  <p class="hint" id="lernHint"></p>
+  <div id="lernBody"></div>
+</section>
+
+<section id="muster" class="hidden">
+  <div class="ctrl"><select id="mSel"></select></div>
+  <div id="mHead"></div><div id="mBody"></div>
+</section>
+
+<section id="ueber" class="hidden"></section>
+<section id="sach" class="hidden"></section>
+<section id="wir" class="hidden"></section>
+<section id="start" class="hidden"><div id="startBody"></div></section>
+<section id="pakete" class="hidden"><p class="hint">Слова по 9 группам — для доводов. Ниже в каждой группе — замены слов из задания для пересказа темы.</p><div id="pkBody"></div></section>
+</div>
+
+<script src="fb_data.js?v=4.2"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mark=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="hole">[$1]</span>').replace(/⟦/g,'<span class="var">').replace(/⟧/g,'</span>').replace(/\n/g,'<br>');
+const badge=st=>st&&st!=='orig'&&STATUS[st]?`<span class="b ${st}">${STATUS[st].label}</span>`:'';
+const SECS=['lern','muster','ueber','sach','wir','start','pakete'];
+$('#ver').textContent='v'+DATA_VERSION;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  SECS.forEach(s=>$('#'+s).classList.toggle('hidden',s!==t.dataset.t)); window.scrollTo(0,0);});
+
+const row=(cls,de,ru,w,st,jk)=>`<tr class="${cls}${st==='ok'?' ok':''}"><td class="de">${jk?'<span class="jk">★</span>':''}${mark(de)}${(w||st)?`<div class="mnote">${esc(w||'')}${badge(st)}</div>`:''}</td><td class="ru">${mark(ru)}</td><td class="w">${esc(w||'')}${badge(st)}</td></tr>`;
+function blockRows(b,mode){
+  let h=`<tr class="bh"><td colspan="3">${b.id} · ${esc(b.de)} — ${esc(b.ru)}${badge(b.st)}</td></tr>`;
+  if(b.kopf&&mode==='alle') h+=`<tr class="kp"><td colspan="3"><div class="kopf">${esc(b.kopf)}</div></td></tr>`;
+  b.frames.forEach(f=>h+=row('fr',f.de,f.ru,f.wann,f.st||'',false));
+  b.groups.forEach(g=>{ const it=g.items.filter(x=>mode==='alle'||x.joker); if(!it.length) return;
+    h+=`<tr class="gt"><td colspan="3">${esc(g.titel)}</td></tr>`;
+    it.forEach(x=>h+=row('it',x.de,x.ru,x.wann,x.st,x.joker)); });
+  if(mode==='alle'&&b.falle) h+=`<tr class="fa"><td colspan="3"><div class="falle">⚠ ${esc(b.falle)}</div></td></tr>`;
+  return h;
+}
+let lView='alle',lHide='none';
+function renderLern(){
+  if(lView==='joker'){
+    $('#lernHint').innerHTML='<b>Текст-джокер</b> — подходит к любой теме. <span class="var">Выделенное</span> меняешь по заданию.';
+    $('#lernBody').innerHTML='<table class="lt">'+MUSTER[0].saetze.map(s=>`<tr><td class="de"><span class="lbl">${s.id}</span> ${mark(s.de)}</td><td class="ru" colspan="2">${mark(s.ru)}</td></tr>`).join('')+'</table>';
+  } else {
+    $('#lernHint').textContent= lView==='kurz' ? 'Минимум: каркас каждого блока и джокер ★ для каждой дырки.' : 'Все блоки по порядку текста: каркас (жирным) → варианты для [дырки] → ловушка.';
+    $('#lernBody').innerHTML='<table class="lt">'+BLOECKE.map(b=>blockRows(b,lView)).join('')+'</table>';
+  }
+  applyHide();
+}
+function applyHide(){ document.querySelectorAll('#lernBody td.de,#lernBody td.ru').forEach(td=>{ const c=(lHide==='ru'&&td.classList.contains('ru'))||(lHide==='de'&&td.classList.contains('de')); td.classList.toggle('cov',c); td.onclick=c?()=>td.classList.remove('cov'):null; }); }
+document.querySelectorAll('#lern [data-v]').forEach(c=>c.onclick=()=>{lView=c.dataset.v;document.querySelectorAll('#lern [data-v]').forEach(x=>x.classList.toggle('on',x===c));renderLern();});
+document.querySelectorAll('#lern [data-h]').forEach(c=>c.onclick=()=>{lHide=c.dataset.h;document.querySelectorAll('#lern [data-h]').forEach(x=>x.classList.toggle('on',x===c));applyHide();});
+
+/* образцы */
+$('#mSel').innerHTML=MUSTER.map((m,i)=>`<option value="${i}">${m.n?m.n+'. ':''}${esc(m.titel)}${m.rot?' ⚠':''} · ${m.woerter} слов</option>`).join('');
+$('#mSel').onchange=renderMuster;
+function renderMuster(){ const m=MUSTER[+$('#mSel').value];
+  $('#mHead').innerHTML=(m.rot?`<div class="rot">⚠ Красная зона — ${esc(m.rot)}: на экзамене лучше брать другую тему. Образец оставлен для понимания.</div>`:'')+(m.aufgabe?`<div class="card"><div style="font-weight:600">${esc(m.aufgabe)}</div><div class="muted">${esc(m.aufgabeRu)}</div></div>`:`<div class="card muted"><span class="var">Выделенное</span> — то, что меняешь по заданию.</div>`);
+  $('#mBody').innerHTML='<table class="lt">'+m.saetze.map(s=>`<tr><td class="de"><span class="lbl">${s.id}</span> ${mark(s.de)}</td><td class="ru" colspan="2">${mark(s.ru)}</td></tr>`).join('')+'</table>'; }
+
+/* как устроено */
+const words=MUSTER.filter(m=>m.n).map(m=>m.woerter);
+$('#startBody').innerHTML=`
+ <div class="card"><b>Логика текста:</b> вход + «я зол» (2) → позиция (3) → довод 1 — что теряет фирма (4) → пример к нему (5) → довод 2 — «Kopfzerbrechen … Folgendes: Wir müssten …» + хвост «Das könnte …» (6) → «плюсов не вижу» (8) → «минусы настолько очевидны …» (9) → предложение (10) → финал (11). Блока 7 нет. Всегда «против». Темы «A или B» (кроме аутсорса) и прочие красные — бери другую тему.</div>
+ <h2>Цепочка — 10 блоков</h2><div class="card">${BLOECKE.map(b=>`<div class="step"><div class="n">${b.id}</div><div><b>${esc(b.de)}</b> — ${esc(b.ru)}${badge(b.st)}</div></div>`).join('')}</div>
+ <h2>Сектор → довод 1 · довод 2 · пример и плюс</h2><div class="card" style="overflow-x:auto"><table class="sk"><tr><th>сектор</th><th>довод 1 (блок 4)</th><th>довод 2 (блок 6)</th><th>пример (5) · плюс (8)</th></tr>${SEKTOREN.map(x=>`<tr><td><b>${esc(x.s)}</b><div class="muted">${esc(x.wer)}</div></td><td>${mark(x.d1)}</td><td>${mark(x.d2)}</td><td>${esc(x.bsp)}</td></tr>`).join('')}</table></div>
+ <h2>Чек-лист разбора задания — 60 секунд</h2><div class="card">${CHECKLISTE.map((c,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(c.de)}</b> — ${esc(c.ru)}</div></div>`).join('')}</div>
+ <h2>Метки</h2><div class="card">${Object.entries(STATUS).map(([k,v])=>`<div class="step"><div style="flex:0 0 96px"><span class="b ${k}">${v.label}</span></div><div>${esc(v.ru)}</div></div>`).join('')}</div>
+ <h2>Объём</h2><div class="card muted">Образцы — ${Math.min(...words)}–${Math.max(...words)} слов. Не успеваешь за ~20 минут: убираешь вторую половину примера 5а («Insofern …»). Хвост блока 6 («Das könnte …») и «Die Nachteile sind so deutlich …» (9) не убирай. «Ich sehe hier absolut keinen Vorteil.» — только если есть место.</div>`;
+
+/* вкладки «пассивно»: все варианты для дырок блоков 2 и 6 */
+TABS.forEach(t=>{ const sec=$('#'+t.id); if(!sec) return;
+  sec.innerHTML=`<h2>${esc(t.titel)}</h2><p class="hint">${esc(t.hint)}</p><div class="ctrl"><input class="q" type="search" placeholder="поиск: слово или тема"></div><table class="lt">`+
+    t.groups.map(g=>`<tbody><tr class="gt"><td colspan="3">${esc(g.titel)}</td></tr>`+g.items.map(x=>row('it',x.de,x.ru,x.wann,x.st,x.joker)).join('')+'</tbody>').join('')+'</table>';
+  sec.querySelector('.q').oninput=e=>{ const q=e.target.value.trim().toLowerCase();
+    sec.querySelectorAll('tbody').forEach(tb=>{ let any=false; tb.querySelectorAll('tr.it').forEach(tr=>{ const ok=!q||tr.textContent.toLowerCase().includes(q); tr.style.display=ok?'':'none'; any=any||ok; }); tb.style.display=any?'':'none'; }); };
+});
+
+/* слова */
+$('#pkBody').innerHTML=PAKETE.map(p=>`<div class="card"><div style="font-weight:700;color:var(--acc)">${p.id} · ${esc(p.de)} — ${esc(p.ru)}</div>
+  <div class="pk">${p.woerter.map(w=>`<div><b>${esc(w.de)}</b> — <span class="muted">${esc(w.ru)}</span></div>`).join('')}</div>
+  <div class="lbl" style="margin-top:8px">слово из задания → замена</div>${p.synonyme.map(s=>`<div class="syn"><span class="aus">${esc(s.aus)}</span> → <b>${esc(s.zu)}</b> <span class="muted">· ${esc(s.ru)}</span></div>`).join('')}</div>`).join('');
+
+renderLern(); renderMuster();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>
