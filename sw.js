@@ -1,6 +1,6 @@
 /* Forumsbeitrag · сеть в первую очередь, без интернета — кэш. Удаляет только свои старые кэши (префикс forumsbeitrag-).
    При обновлении данных поменяй CACHE (и ?v= в index.html) — телефон заберёт новые файлы. */
-var CACHE = 'forumsbeitrag-v4-2';
+var CACHE = 'forumsbeitrag-v5-0';
 var FILES = ['./', './index.html', './fb_data.js', './manifest.webmanifest',
              './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function(e){

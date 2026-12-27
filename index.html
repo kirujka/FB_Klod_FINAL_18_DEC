@@ -9,8 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Forumsbeitrag v4.2</title>
-<!-- Forumsbeitrag v4.2 · данные — fb_data.js (fb_v41_patch.js → fb_v42_patch.js) · кэш sw.js: forumsbeitrag-v4-2 · ключ localStorage не используется -->
+<title>Forumsbeitrag v5.0</title>
+<!-- Forumsbeitrag v5.0 · данные — fb_data.js (… → FB_v42_patch.js → FB_v50_patch.js) · кэш sw.js: forumsbeitrag-v5-0 · ключ localStorage не используется -->
 <style>
 :root{--bg:#faf9f7;--fg:#1a1915;--muted:#5c5850;--faint:#8b867c;--card:#fff;--line:#e6e2da;
   --acc:#4338ca;--acc-bg:#eef0ff;--slot:#b45309;--slot-bg:#fdf3e3;--neu:#c2410c;--neu-bg:#fff1e8;--wahl:#7e22ce;--wahl-bg:#f5ecff;--red:#b91c1c;--red-bg:#fdecec;--ok:#15803d;--ok-bg:#dcfce7;--korr:#0369a1;--korr-bg:#e0f2fe}
@@ -66,14 +66,14 @@ select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;backgroun
 <body>
 <div class="wrap">
 <h1>Forumsbeitrag <span class="ver" id="ver"></span></h1>
-<p class="sub">Deutsch-Test für den Beruf B2 · всегда «я против» · 10 блоков, номер = место в тексте (блока 7 нет) · версия v4.2 · блоки 8–9 «плюсов нет»</p>
+<p class="sub">Deutsch-Test für den Beruf B2 · всегда «я против» · 11 блоков, номер = место в тексте (блока 7 нет) · версия v5.0 · новый блок 2б, короткий блок 6</p>
 
 <div class="tabs">
   <button class="tab on" data-t="lern">Учить</button>
   <button class="tab" data-t="muster">Образцы (31 тема)</button>
   <button class="tab" data-t="ueber">über …</button>
   <button class="tab" data-t="sach">in Sachen …</button>
-  <button class="tab" data-t="wir">Wir … (блок 6)</button>
+  <button class="tab" data-t="aer">Mich ärgert … (2б)</button>
   <button class="tab" data-t="start">Как устроено</button>
   <button class="tab" data-t="pakete">Слова по группам</button>
 </div>
@@ -99,18 +99,18 @@ select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;backgroun
 
 <section id="ueber" class="hidden"></section>
 <section id="sach" class="hidden"></section>
-<section id="wir" class="hidden"></section>
+<section id="aer" class="hidden"></section>
 <section id="start" class="hidden"><div id="startBody"></div></section>
 <section id="pakete" class="hidden"><p class="hint">Слова по 9 группам — для доводов. Ниже в каждой группе — замены слов из задания для пересказа темы.</p><div id="pkBody"></div></section>
 </div>
 
-<script src="fb_data.js?v=4.2"></script>
+<script src="fb_data.js?v=5.0"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mark=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="hole">[$1]</span>').replace(/⟦/g,'<span class="var">').replace(/⟧/g,'</span>').replace(/\n/g,'<br>');
 const badge=st=>st&&st!=='orig'&&STATUS[st]?`<span class="b ${st}">${STATUS[st].label}</span>`:'';
-const SECS=['lern','muster','ueber','sach','wir','start','pakete'];
+const SECS=['lern','muster','ueber','sach','aer','start','pakete'];
 $('#ver').textContent='v'+DATA_VERSION;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   SECS.forEach(s=>$('#'+s).classList.toggle('hidden',s!==t.dataset.t)); window.scrollTo(0,0);});
@@ -151,14 +151,14 @@ function renderMuster(){ const m=MUSTER[+$('#mSel').value];
 /* как устроено */
 const words=MUSTER.filter(m=>m.n).map(m=>m.woerter);
 $('#startBody').innerHTML=`
- <div class="card"><b>Логика текста:</b> вход + «я зол» (2) → позиция (3) → довод 1 — что теряет фирма (4) → пример к нему (5) → довод 2 — «Kopfzerbrechen … Folgendes: Wir müssten …» + хвост «Das könnte …» (6) → «плюсов не вижу» (8) → «минусы настолько очевидны …» (9) → предложение (10) → финал (11). Блока 7 нет. Всегда «против». Темы «A или B» (кроме аутсорса) и прочие красные — бери другую тему.</div>
- <h2>Цепочка — 10 блоков</h2><div class="card">${BLOECKE.map(b=>`<div class="step"><div class="n">${b.id}</div><div><b>${esc(b.de)}</b> — ${esc(b.ru)}${badge(b.st)}</div></div>`).join('')}</div>
+ <div class="card"><b>Логика текста:</b> вход + «я зол» (2) → «Mich ärgert, dass …» — объясняю конкретно (2б) → позиция (3) → довод 1 — что теряет фирма (4) → пример к нему (5) → довод 2 — «Kopfzerbrechen …» с одной вставкой + хвост «Das könnte …» (6) → «плюсов не вижу» (8) → «минусы настолько очевидны …» (9) → предложение (10) → финал (11). Блока 7 нет. Всегда «против». Темы «A или B» (кроме аутсорса) и прочие красные — бери другую тему.</div>
+ <h2>Цепочка — 11 блоков</h2><div class="card">${BLOECKE.map(b=>`<div class="step"><div class="n">${b.id}</div><div><b>${esc(b.de)}</b> — ${esc(b.ru)}${badge(b.st)}</div></div>`).join('')}</div>
  <h2>Сектор → довод 1 · довод 2 · пример и плюс</h2><div class="card" style="overflow-x:auto"><table class="sk"><tr><th>сектор</th><th>довод 1 (блок 4)</th><th>довод 2 (блок 6)</th><th>пример (5) · плюс (8)</th></tr>${SEKTOREN.map(x=>`<tr><td><b>${esc(x.s)}</b><div class="muted">${esc(x.wer)}</div></td><td>${mark(x.d1)}</td><td>${mark(x.d2)}</td><td>${esc(x.bsp)}</td></tr>`).join('')}</table></div>
  <h2>Чек-лист разбора задания — 60 секунд</h2><div class="card">${CHECKLISTE.map((c,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(c.de)}</b> — ${esc(c.ru)}</div></div>`).join('')}</div>
  <h2>Метки</h2><div class="card">${Object.entries(STATUS).map(([k,v])=>`<div class="step"><div style="flex:0 0 96px"><span class="b ${k}">${v.label}</span></div><div>${esc(v.ru)}</div></div>`).join('')}</div>
- <h2>Объём</h2><div class="card muted">Образцы — ${Math.min(...words)}–${Math.max(...words)} слов. Не успеваешь за ~20 минут: убираешь вторую половину примера 5а («Insofern …»). Хвост блока 6 («Das könnte …») и «Die Nachteile sind so deutlich …» (9) не убирай. «Ich sehe hier absolut keinen Vorteil.» — только если есть место.</div>`;
+ <h2>Объём</h2><div class="card muted">Образцы — ${Math.min(...words)}–${Math.max(...words)} слов. Не успеваешь за ~20 минут: убираешь вторую половину примера 5а («Insofern …»), в понятных темах — ещё и блок 2б. Хвост блока 6 («Das könnte …») и «Die Nachteile sind so deutlich …» (9) не убирай. «Ich sehe hier absolut keinen Vorteil.» — только если есть место.</div>`;
 
-/* вкладки «пассивно»: все варианты для дырок блоков 2 и 6 */
+/* вкладки «пассивно»: все варианты для блоков 2 и 2б */
 TABS.forEach(t=>{ const sec=$('#'+t.id); if(!sec) return;
   sec.innerHTML=`<h2>${esc(t.titel)}</h2><p class="hint">${esc(t.hint)}</p><div class="ctrl"><input class="q" type="search" placeholder="поиск: слово или тема"></div><table class="lt">`+
     t.groups.map(g=>`<tbody><tr class="gt"><td colspan="3">${esc(g.titel)}</td></tr>`+g.items.map(x=>row('it',x.de,x.ru,x.wann,x.st,x.joker)).join('')+'</tbody>').join('')+'</table>';
